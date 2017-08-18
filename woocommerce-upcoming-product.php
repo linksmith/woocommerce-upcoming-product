@@ -334,7 +334,7 @@ class Woocommerce_Upcoming_Product
             $query_args['post__in'] = array_map( 'trim', explode( ',', $atts['ids'] ) );
         }
 
-        $query_args = $this->wup_maybe_add_category_args( $query_args, $atts['category'], $atts['operator'] );
+        $query_args = Woocommerce_Upcoming_Product::wup_maybe_add_category_args( $query_args, $atts['category'], $atts['operator'] );
 
         $query_args['meta_query'][] = array(
             'key'     => '_upcoming',
@@ -342,7 +342,7 @@ class Woocommerce_Upcoming_Product
             'compare' => '=',
         );
 
-        return $this->wup_product_loop( $query_args, $atts, 'upcoming_products' );
+        return Woocommerce_Upcoming_Product::wup_product_loop( $query_args, $atts, 'upcoming_products' );
     }
 
     /**
