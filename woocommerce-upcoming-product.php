@@ -502,11 +502,11 @@ class Woocommerce_Upcoming_Product
      * @since 1.0
      *
      * @global $post
-     * @return boolian
+     * @return boolean
      */
     function is_upcoming() {
         global $post;
-        if ( get_post_meta( $post->ID, '_upcoming', true ) == 'yes' ) {
+        if (  $post != null && get_post_meta( $post->ID, '_upcoming', true ) == 'yes' ) {
             return true;
         } else {
             return false;
